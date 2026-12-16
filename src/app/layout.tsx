@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
@@ -40,10 +41,16 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-cream font-sans text-forest">
         <Providers>
-          <SiteHeader />
+          <Suspense
+            fallback={<header className="h-16 sm:h-[4.25rem]" aria-hidden="true" />}
+          >
+            <SiteHeader />
+          </Suspense>
           <main className="flex-1">{children}</main>
           <SiteFooter />
-          <WhatsAppButton />
+          <Suspense fallback={null}>
+            <WhatsAppButton />
+          </Suspense>
         </Providers>
       </body>
     </html>

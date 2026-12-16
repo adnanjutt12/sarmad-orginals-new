@@ -138,15 +138,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [
-          {
-            foreignKeyName: "order_items_order_id_fkey";
-            columns: ["id"];
-            isOneToOne: false;
-            referencedRelation: "order_items";
-            referencedColumns: ["order_id"];
-          },
-        ];
+        Relationships: [];
       };
       order_items: {
         Row: {
@@ -179,6 +171,13 @@ export type Database = {
             columns: ["order_id"];
             isOneToOne: false;
             referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
             referencedColumns: ["id"];
           },
         ];
@@ -236,3 +235,4 @@ export type Category = Database["public"]["Tables"]["categories"]["Row"];
 export type Product = Database["public"]["Tables"]["products"]["Row"];
 export type Order = Database["public"]["Tables"]["orders"]["Row"];
 export type OrderItem = Database["public"]["Tables"]["order_items"]["Row"];
+export type OrderWithItems = Order & { order_items: OrderItem[] };

@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { Order, OrderItem } from "@/lib/database.types";
+import type { OrderWithItems } from "@/lib/database.types";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/constants";
 import { formatPkPhoneDisplay } from "@/lib/constants";
 import { formatPkr } from "@/lib/format";
@@ -17,10 +17,8 @@ const LABELS: Record<OrderStatus, string> = {
   cancelled: "Cancelled",
 };
 
-type OrderRow = Order & { order_items: OrderItem[] };
-
 export function OrdersManager() {
-  const [orders, setOrders] = useState<OrderRow[]>([]);
+  const [orders, setOrders] = useState<OrderWithItems[]>([]);
   const [status, setStatus] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -41,7 +39,7 @@ export function OrdersManager() {
       setLoading(false);
       return;
     }
-    setOrders((data as OrderRow[]) ?? []);
+    setOrders(data ?? []);
     setLoading(false);
   }, []);
 
